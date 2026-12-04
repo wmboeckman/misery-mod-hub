@@ -15,6 +15,8 @@ The loader, mod manager and settings menu for MISERY mods. Install it once; ever
 1. Subscribe to this item and let it download.
 2. In Steam, right-click MISERY, then Manage, then Browse local files.
 3. Go up two folders to **steamapps**, then open **workshop\content\2119830\3847015797**.
+
+### Windows
 4. Run **Install.cmd**. It finds the game, adds UE4SS 4.0.0 if you don't have it yet, and adds the Hub.
 
 **No folder browsing:** instead of steps 2 to 4, right-click MISERY in Steam, open Properties, and paste this into Launch Options. The game then installs or repairs the Hub by itself every time it starts:
@@ -25,6 +27,16 @@ The loader, mod manager and settings menu for MISERY mods. Install it once; ever
 **Uninstall.cmd** in the same folder removes the Hub, and UE4SS too if the installer added it. Clear the launch option first if you set one.
 
 **Report.cmd** there gathers the logs for a bug report into one file on your Desktop and can upload it for a link.
+
+### Linux
+4. Run **install.sh** via ```./install/install.sh``` (or ```./install/install.sh --game-path "/path/to/MISERY"```)
+
+**No folder browsing:** instead of steps 2 to 4, right-click MISERY in Steam, open Properties, and paste this into Launch Options. The game then installs or repairs the Hub by itself every time it starts:
+```lua
+"../../workshop/content/2119830/3847015797/install/install.sh" --launch -- %command%
+```
+
+**Uninstall**: remove via ```./install/install.sh --uninstall``` to remove the Hub and UE4SS. Be sure to remove the launch option to avoid reinstallation!
 
 ## Features
 - **Loader**: loads every subscribed Hub mod in dependency order, including mods that finish downloading after the game starts.
